@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Narrated Slide Course</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    #nsat-app { position: fixed; inset: 0; }
+  </style>
+</head>
+<body>
+  <div id="nsat-app"></div>
+
+  <!-- Authored course data + inlined VTT/Lottie so the course also runs from
+       file:// (fetch is blocked there). See runtime.js for the bundle shape. -->
+  <script id="course-bundle" type="application/json">{"pages":{"schemaVersion":1,"course":{"title":"A Narrated Slide Course","theme":"editorial-paper","accentColor":"#b1301f","outputName":"sample-course"},"policy":{"autoplay":true,"minDwellSeconds":0},"pages":[{"id":"p-intro","title":"Title","layout":"title-card","text":{"heading":"A Narrated Slide Course","subtitle":"Text that fades in with the voice","body":""},"media":{"type":"image","src":"assets/slide.png","alt":"Teal placeholder card"}},{"id":"p-body","title":"How reveal works","layout":"text-left","text":{"heading":"How the reveal works","subtitle":"","body":"The first sentence appears right away. Then the second one fades in. Finally the third completes the page."},"media":{"type":"image","src":"assets/slide.png","alt":"Teal placeholder image"},"audio":{"src":"assets/narration.wav"},"vtt":{"src":"assets/narration.vtt"}}]},"vtt":{"assets/narration.vtt":"WEBVTT\n\n00:00:00.400 --> 00:00:01.400\nThe first sentence appears right away.\n\n00:00:01.400 --> 00:00:02.600\nThen the second one fades in.\n\n00:00:02.600 --> 00:00:04.000\nFinally the third completes the page.\n"},"lottie":{}}</script>
+
+  <!-- The shared SCORM seam. Present + referenced so the packager's checks pass. -->
+  <script src="scorm-api.js"></script>
+  <script>window.__NSAT_NO_AUTOBOOT__ = true;</script>
+  <!-- runtime.js bundles a vendored copy of lottie-web ahead of the engine. -->
+  <script src="runtime.js"></script>
+
+  <!-- SCORM lifecycle lives here in index.html, by construction:
+       SCORM.init() on load, SCORM.setComplete() when every page has been seen. -->
+  <script>
+    (function () {
+      NSATRuntime.readBundle().then(function (bundle) {
+        var total = (bundle.pages.pages || []).length;
+        SCORM.init(total);
+        SCORM.restorePages();
+        var start = SCORM.getLocation() || 0;
+        NSATRuntime.mount(bundle, {
+          startAt: start,
+          onShow: function (index) {
+            SCORM.pages.mark(index);       // "shown = seen"
+            SCORM.setLocation(index);
+            if (SCORM.pages.count() >= total) {
+              SCORM.setComplete();          // course complete when all pages seen
+            }
+          }
+        });
+        window.addEventListener('beforeunload', function () { SCORM.finish(); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "nsat",
+  "version": "1.0.0",
+  "description": "Narrated Slide Authoring Tool — single-file web app that authors narrated two-column slide courses and exports SCORM-ready folders.",
+  "type": "module",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "fixtures": "node tests/make-fixtures.mjs sample/assets",
+    "sample": "node tests/build-sample.mjs",
+    "test": "node build.mjs && node tests/make-fixtures.mjs sample/assets && node tests/build-sample.mjs && node tests/smoke.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://local_proxy@127.0.0.1:41729/git/familydude/NSAT"
+  },
+  "keywords": ["scorm", "authoring", "e-learning", "narration"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "playwright-core": "^1.61.1"
+  }
+}
