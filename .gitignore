@@ -1,0 +1,4 @@
+node_modules/
+tests/_out.zip
+*.log
+lottie-web-5.12.2.tgz

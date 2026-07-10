@@ -14,9 +14,13 @@ tool exports passes the packager's pre-flight checks by construction.
 
 ## Status
 
-Planning complete. Nothing built yet. This document is the spec of record.
-When code exists, keep this file honest — it is the contract, especially the
-`pages.json` schema in §7.
+v1 built. The authoring tool is the self-contained `index.html` (assembled by
+`build.mjs` from `src/`); the exported runtime is `src/runtime.js`, the SCORM
+seam is `src/scorm-api.js`, and a hand-authored example lives in `sample/`. A
+headless-Chromium smoke test (`npm test`) exercises the reveal engine, the six
+templates, the word budgets, the full export, and the SCORM completion seam.
+See `README.md` for usage. This document remains the spec of record and the
+`pages.json` contract in §7 — keep it honest as the code evolves.
 
 ---
 

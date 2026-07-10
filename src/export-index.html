@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__COURSE_TITLE__</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    #nsat-app { position: fixed; inset: 0; }
+  </style>
+</head>
+<body>
+  <div id="nsat-app"></div>
+
+  <!-- Authored course data + inlined VTT/Lottie so the course also runs from
+       file:// (fetch is blocked there). See runtime.js for the bundle shape. -->
+  <script id="course-bundle" type="application/json">__COURSE_BUNDLE__</script>
+
+  <!-- The shared SCORM seam. Present + referenced so the packager's checks pass. -->
+  <script src="scorm-api.js"></script>
+  <script>window.__NSAT_NO_AUTOBOOT__ = true;</script>
+  <!-- runtime.js bundles a vendored copy of lottie-web ahead of the engine. -->
+  <script src="runtime.js"></script>
+
+  <!-- SCORM lifecycle lives here in index.html, by construction:
+       SCORM.init() on load, SCORM.setComplete() when every page has been seen. -->
+  <script>
+    (function () {
+      NSATRuntime.readBundle().then(function (bundle) {
+        var total = (bundle.pages.pages || []).length;
+        SCORM.init(total);
+        SCORM.restorePages();
+        var start = SCORM.getLocation() || 0;
+        NSATRuntime.mount(bundle, {
+          startAt: start,
+          onShow: function (index) {
+            SCORM.pages.mark(index);       // "shown = seen"
+            SCORM.setLocation(index);
+            if (SCORM.pages.count() >= total) {
+              SCORM.setComplete();          // course complete when all pages seen
+            }
+          }
+        });
+        window.addEventListener('beforeunload', function () { SCORM.finish(); });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+  <header>
+    <div class="brand">Narrated<span>Slides</span></div>
+    <input id="course-title" type="text" placeholder="Course title" aria-label="Course title">
+    <button class="action" id="btn-save">Save JSON</button>
+    <label class="action" for="file-load">Load JSON</label>
+    <input id="file-load" type="file" accept="application/json,.json" hidden>
+    <button class="action primary" id="btn-export">Export…</button>
+  </header>
+
+  <main>
+    <div class="pane pages">
+      <h3>Pages</h3>
+      <ul class="page-list" id="page-list"></ul>
+      <div class="page-actions">
+        <button class="action" id="btn-add">+ Add</button>
+        <button class="action" id="btn-dup">Duplicate</button>
+        <button class="action" id="btn-del">Delete</button>
+      </div>
+    </div>
+
+    <div class="pane preview">
+      <div class="preview-frame-wrap">
+        <iframe id="preview" title="Live preview"></iframe>
+      </div>
+      <div class="preview-bar">
+        <button class="action" id="btn-replay">▶ Play through</button>
+        <span id="preview-note">Current page as the learner sees it</span>
+      </div>
+    </div>
+
+    <div class="pane inspector" id="inspector">
+      <h3>Course</h3>
+      <div class="field">
+        <label for="in-theme">Theme</label>
+        <select id="in-theme">
+          <option value="editorial-paper">Editorial Paper</option>
+          <option value="dark-instrument">Dark Instrument</option>
+          <option value="minimal-white">Minimal White</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Accent color</label>
+        <div class="row">
+          <input type="color" id="in-accent">
+          <input type="text" id="in-accent-hex" placeholder="#RRGGBB">
+        </div>
+      </div>
+      <div class="field">
+        <label for="in-output">Output name (folder / zip)</label>
+        <input type="text" id="in-output" placeholder="my-course">
+      </div>
+      <div class="field">
+        <label class="row" style="cursor:pointer">
+          <input type="checkbox" id="in-autoplay" style="width:auto"> Autoplay narration on page enter
+        </label>
+      </div>
+
+      <div class="sep"></div>
+      <h3 style="margin-left:0">Page</h3>
+      <div id="page-editor">
+        <div class="field">
+          <label for="in-layout">Layout template</label>
+          <select id="in-layout">
+            <option value="text-left">Text-Left (90 words)</option>
+            <option value="text-right">Text-Right (90 words)</option>
+            <option value="media-hero">Media-Hero (45 words)</option>
+            <option value="text-only">Text-Only (140 words)</option>
+            <option value="split-even">Split-Even (90 words)</option>
+            <option value="title-card">Title-Card (25 words)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-title">Page title</label>
+          <input type="text" id="in-title">
+        </div>
+        <div class="field">
+          <label for="in-heading">Heading</label>
+          <input type="text" id="in-heading">
+        </div>
+        <div class="field">
+          <label for="in-subtitle">Subtitle (title-card)</label>
+          <input type="text" id="in-subtitle">
+        </div>
+        <div class="field">
+          <label for="in-body">Body (narrated prose)</label>
+          <textarea id="in-body"></textarea>
+          <div class="wordcount" id="wordcount">0 / 90 words</div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="field" id="media-field">
+          <label>Media (image / video / Lottie .json)</label>
+          <div class="dropzone" id="dz-media" data-kind="media">Drop or click to add media</div>
+          <input type="text" id="in-alt" placeholder="Alt text (accessibility)" style="margin-top:8px">
+        </div>
+        <div class="field">
+          <label>Narration audio (.mp3)</label>
+          <div class="dropzone" id="dz-audio" data-kind="audio">Drop or click to add audio</div>
+        </div>
+        <div class="field">
+          <label>Narration timing (.vtt)</label>
+          <div class="dropzone" id="dz-vtt" data-kind="vtt">Drop or click to add VTT</div>
+          <div class="hint" id="vtt-hint"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast"></div>
+
+  <div class="modal-back" id="modal-back">
+    <div class="modal" id="modal"></div>
+  </div>

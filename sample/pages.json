@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "title": "A Narrated Slide Course",
+    "theme": "editorial-paper",
+    "accentColor": "#b1301f",
+    "outputName": "sample-course"
+  },
+  "policy": {
+    "autoplay": true,
+    "minDwellSeconds": 0
+  },
+  "pages": [
+    {
+      "id": "p-intro",
+      "title": "Title",
+      "layout": "title-card",
+      "text": {
+        "heading": "A Narrated Slide Course",
+        "subtitle": "Text that fades in with the voice",
+        "body": ""
+      },
+      "media": {
+        "type": "image",
+        "src": "assets/slide.png",
+        "alt": "Teal placeholder card"
+      }
+    },
+    {
+      "id": "p-body",
+      "title": "How reveal works",
+      "layout": "text-left",
+      "text": {
+        "heading": "How the reveal works",
+        "subtitle": "",
+        "body": "The first sentence appears right away. Then the second one fades in. Finally the third completes the page."
+      },
+      "media": {
+        "type": "image",
+        "src": "assets/slide.png",
+        "alt": "Teal placeholder image"
+      },
+      "audio": {
+        "src": "assets/narration.wav"
+      },
+      "vtt": {
+        "src": "assets/narration.vtt"
+      }
+    }
+  ]
+}
